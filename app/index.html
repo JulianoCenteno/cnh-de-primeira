@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CNH de Primeira</title>
+<meta name="theme-color" content="#0E2A47">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0E2A47;--azul2:#173C63;--amarelo:#FFC72C;--verde:#1E9E5A;--verm:#D7263D;--cinza:#5B6675;--linha:#DCE2EA;--fundo:#F4F6F9;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fundo);color:#14202E;font:16px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+h1,h2,h3,.pp{font-family:Poppins,Inter,sans-serif;margin:0;line-height:1.2}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+.top{background:var(--azul);color:#fff;padding:18px 18px 22px;border-radius:0 0 24px 24px}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Poppins;font-weight:800;font-size:18px}
+.logo i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--amarelo);color:var(--azul);font-style:normal;font-size:11px;letter-spacing:-.3px}
+.voltar{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:15px;padding:6px 0}
+.wrap{padding:16px}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 3px rgba(14,42,71,.08);margin-bottom:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px 18px;border-radius:14px;background:var(--amarelo);color:var(--azul);font-family:Poppins;font-weight:700;font-size:16px;text-decoration:none}
+.btn.azul{background:var(--azul);color:#fff}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.claro{background:#fff;color:var(--azul);border:2px solid var(--linha)}
+.btn[disabled]{opacity:.45}
+.muted{color:var(--cinza);font-size:14px}
+.sec{font-family:Poppins;font-weight:700;font-size:17px;margin:22px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+.sec small{font-family:Inter;font-weight:500;font-size:13px;color:var(--cinza)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#EAF0F7;color:var(--azul2)}
+.pill.ok{background:#E3F5EB;color:var(--verde)}.pill.no{background:#FCE6E9;color:var(--verm)}.pill.am{background:#FFF4D6;color:#8A6400}
+.prog{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-top:10px}
+.prog b{display:block;height:100%;background:var(--amarelo);border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.kpi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;text-align:center}
+.kpi b{display:block;font-family:Poppins;font-size:20px}.kpi span{font-size:12px;opacity:.8}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:#fff;border-radius:var(--r);padding:16px 14px;text-align:left;box-shadow:0 1px 3px rgba(14,42,71,.08);position:relative;min-height:112px;display:flex;flex-direction:column;gap:6px}
+.tile .ic{font-size:26px}.tile b{font-family:Poppins;font-size:15px}.tile span{font-size:13px;color:var(--cinza)}
+.lock{position:absolute;top:10px;right:10px;font-size:15px}
+.item{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(14,42,71,.07);width:100%;text-align:left;text-decoration:none}
+.item .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#EAF0F7;font-size:20px;flex:none}
+.item .tx{flex:1;min-width:0}.item .tx b{display:block;font-weight:600}.item .tx span{font-size:13px;color:var(--cinza)}
+.item .dir{color:var(--cinza);font-size:20px}
+.item.trava .ic{background:#FFF4D6}
+.preco{font-family:Poppins;font-weight:700;color:var(--azul)}
+.sims{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sim{aspect-ratio:1;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(14,42,71,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Poppins;font-weight:700;font-size:17px;color:var(--azul)}
+.sim small{font-family:Inter;font-size:11px;font-weight:600}
+.sim.ok{background:#E3F5EB;color:var(--verde)}.sim.no{background:#FCE6E9;color:var(--verm)}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.9;margin-top:10px}
+.qbar{display:flex;gap:3px;margin-top:10px}.qbar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.2)}
+.qbar i.f{background:var(--amarelo)}.qbar i.a{background:#fff}
+.qtext{font-size:18px;font-weight:600;line-height:1.45;margin:4px 0 14px}
+.placa{width:120px;height:120px;margin:4px auto 14px}.placa svg{width:100%;height:100%}
+.alt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:13px 14px;margin-bottom:10px;font-size:16px}
+.alt .l{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--cinza)}
+.alt.sel{border-color:var(--azul2);background:#EEF3FA}.alt.sel .l{background:var(--azul2);border-color:var(--azul2);color:#fff}
+.alt.cert{border-color:var(--verde);background:#E9F7EF}.alt.cert .l{background:var(--verde);border-color:var(--verde);color:#fff}
+.alt.err{border-color:var(--verm);background:#FDECEE}.alt.err .l{background:var(--verm);border-color:var(--verm);color:#fff}
+.exp{border-radius:14px;padding:14px;margin:6px 0 14px;font-size:15px}
+.exp.ok{background:#E9F7EF;border-left:5px solid var(--verde)}.exp.no{background:#FDECEE;border-left:5px solid var(--verm)}
+.exp b{font-family:Poppins}
+.teaser{background:#FFF8E1;border:2px dashed #F2C14E;border-radius:14px;padding:14px;margin:6px 0 14px;font-size:14px}
+.teaser .blur{filter:blur(4px);user-select:none;margin:6px 0 10px;color:#555}
+.navq{display:flex;gap:10px;margin-top:6px}.navq .btn{flex:1}
+.mapa{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:8px}
+.mapa button{aspect-ratio:1;border-radius:8px;background:#EAF0F7;font-size:12px;font-weight:700;color:var(--azul2)}
+.mapa button.r{background:var(--azul2);color:#fff}.mapa button.at{outline:2px solid var(--amarelo)}
+.res{text-align:center;padding:22px 16px}
+.res .big{font-family:Poppins;font-weight:800;font-size:54px;line-height:1}
+.barra{height:9px;background:#EAF0F7;border-radius:99px;overflow:hidden;margin-top:5px}.barra b{display:block;height:100%;border-radius:99px}
+.mrow{margin-bottom:12px}.mrow .t{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linha);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:9}
+.nav div{display:flex;max-width:560px;width:100%}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--cinza);padding:6px 0}
+.nav button span{font-size:21px;line-height:1}.nav button.on{color:var(--azul)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--azul);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:20;max-width:90%;text-align:center;display:none}
+.demo{background:#FFF4D6;color:#6B4E00;font-size:12px;text-align:center;padding:6px}
+.campo{width:100%;padding:15px;border-radius:14px;border:2px solid var(--linha);font:inherit;font-size:17px;margin:10px 0 12px;background:#fff}
+.seg{display:flex;background:#EAF0F7;border-radius:12px;padding:4px;gap:4px}.seg button{flex:1;padding:9px;border-radius:9px;font-weight:600;font-size:14px;color:var(--azul2)}.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.oferta{background:linear-gradient(135deg,var(--azul),var(--azul2));color:#fff;border-radius:var(--r);padding:18px;margin-bottom:14px}
+.oferta h3{font-size:19px;margin-bottom:6px}.oferta ul{padding-left:18px;margin:10px 0 14px;font-size:14px}.oferta li{margin-bottom:4px}
+.de{text-decoration:line-through;opacity:.7;font-size:14px;margin-right:6px}
+.ser{display:flex;gap:8px;margin-top:10px}.ser div{flex:1;background:#EAF0F7;border-radius:12px;padding:10px 8px;text-align:center;font-size:12px}.ser b{display:block;font-family:Poppins;font-size:14px;color:var(--azul)}
+.rod{text-align:center;font-size:12px;color:var(--cinza);padding:18px 20px 8px}
+audio{width:100%;margin-top:8px;height:40px}
+.faixa{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(14,42,71,.07)}
+.faixa b{font-weight:600}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script src="dados/placas.js"></script>
+<script src="dados/simulados.js"></script>
+<script type="module">
+// ====================== Catálogo ======================
+const CFG = window.APP_CONFIG || {};
+const CK = CFG.checkout || {};
+const DEMO = !CFG.supabaseUrl || !CFG.supabaseKey;
+const SIMS = (window.SIMULADOS || []).slice().sort((a, b) => a.n - b.n);
+const FAIXAS = window.FAIXAS || [];
+const PLACAS = window.PLACAS || {};
+const APROVA = 20;
+const COTA = { A: 4, B: 4, C: 4, D: 4, E: 4, F: 4, G: 3, H: 3 };
+const MATERIAS = ['Legislação', 'Direção defensiva', 'Primeiros socorros', 'Meio ambiente', 'Mecânica básica'];
+
+const BONUS = [
+  { id: 'plano7dias', ic: '🗓️', t: 'Plano de Estudo de 7 Dias', d: 'O que estudar em cada dia, 30 min por dia', pdf: 'arquivos/bonus/plano7dias.pdf', pag: 6 },
+  { id: 'placas', ic: '🛑', t: 'Guia das Placas que Mais Caem', d: 'As placas da prova explicadas por forma e cor', pdf: 'arquivos/bonus/placas.pdf', pag: 13 },
+  { id: 'pegadinhas', ic: '🎯', t: 'As 50 Pegadinhas da Teórica', d: 'A armadilha, o certo e o macete de cada uma', pdf: 'arquivos/bonus/pegadinhas.pdf', pag: 18 },
+  { id: 'resumo', ic: '⚡', t: 'Resumo Express das 5 Matérias', d: 'Tudo o que cai, em tabelas e listas curtas', pdf: 'arquivos/bonus/resumo.pdf', pag: 16 },
+  { id: 'psicotecnico', ic: '🧠', t: 'Manual do Psicotécnico', d: 'Como funcionam os testes e como chegar tranquilo', pdf: 'arquivos/bonus/psicotecnico.pdf', pag: 7 }
+];
+const EXTRAS = [
+  { id: 'vespera', ic: '⏰', t: 'Kit Véspera da Prova', d: 'Checklist das últimas 24 h, o que levar e como controlar o nervoso', pdf: 'arquivos/bumps/vespera.pdf', pag: 7, preco: 'R$ 2,99',
+    pontos: ['Cronograma das últimas 24 horas', 'As 25 regras que mais caem, para revisar rápido', 'O que levar no dia e estratégia na hora da prova', 'Como controlar o nervoso'] },
+  { id: 'flashcards', ic: '🃏', t: 'Flashcards da Teórica', d: '120 cartões de placas, regras e números para revisar', pdf: 'arquivos/bumps/flashcards.pdf', pag: 14, preco: 'R$ 3,99',
+    pontos: ['120 cartões frente e verso', '34 placas + regras, números e pegadinhas', 'Para imprimir e recortar ou revisar no celular', 'Método das 3 caixas para decorar de vez'] },
+  { id: 'audio', ic: '🎧', t: 'Teórica em Áudio', d: '7 faixas (31 min) com o resumo das 5 matérias para ouvir', audio: true, preco: 'R$ 4,99',
+    pontos: ['7 faixas narradas, cerca de 31 minutos', 'As 5 matérias resumidas para ouvir no ônibus ou no fone', 'Revisão relâmpago com os 20 números que mais caem', 'Toca direto aqui no app'] },
+  { id: 'baliza', ic: '🅿️', t: 'Baliza Sem Medo', d: 'Baliza, rampa e vaga 90° passo a passo, com desenhos', pdf: 'arquivos/bumps/baliza.pdf', pag: 14, preco: 'R$ 4,99',
+    pontos: ['8 ilustrações vistas de cima, etapa por etapa', 'Baliza, rampa e vaga a 90°', 'Como a prova prática é pontuada desde 2026', 'Pontos de referência para combinar com o instrutor'] },
+  { id: 'recem', ic: '🚗', t: 'Recém-Habilitado', d: 'Os primeiros 30 dias dirigindo sozinho, sem perder a PPD', pdf: 'arquivos/bumps/recem.pdf', pag: 11, preco: 'R$ 3,99',
+    pontos: ['O que faz perder a Permissão para Dirigir', 'Plano de 30 dias em 4 semanas', 'Primeira estrada, chuva, noite e blitz', 'O que fazer num acidente leve'] }
+];
+const PRATICA = { pdf: 'arquivos/upsells/pratica.pdf', pag: 16,
+  pontos: ['6 vídeo-aulas curtas com animação vista de cima', 'Pela regra nacional nova de 2026: aprova com até 10 pontos', 'As infrações que mais pesam, com o peso de cada uma', 'PARE, pedestre, conversões, rotatória e ciclistas', 'O estacionamento final que substituiu a baliza', 'Guia ilustrado em PDF de 16 páginas para revisar'] };
+const EM_BREVE = [
+  { ic: '📝', t: 'Recurso de Multa Passo a Passo', d: 'Como recorrer de uma multa sozinho' },
+  { ic: '🔧', t: 'Manutenção Básica do Carro', d: 'O que conferir e quando levar na oficina' },
+  { ic: '🏍️', t: 'Moto: Categoria A do Zero', d: 'Da teórica à prova prática de moto' }
+];
+
+// ====================== Estado ======================
+const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('cnh_' + k)) ?? d; } catch { return d; } },
+             set: (k, v) => { try { localStorage.setItem('cnh_' + k, JSON.stringify(v)); } catch {} } };
+let sb = null;
+if (!DEMO) { const m = await import('https://esm.sh/@supabase/supabase-js@2'); sb = m.createClient(CFG.supabaseUrl, CFG.supabaseKey); }
+
+const S = { tela: 'carregando', user: null, owned: [], hist: null, Q: null, voltar: 'inicio', item: null, toast: '' };
+const tem = id => S.owned.includes(id) || (id === 'basico' && S.owned.includes('completo'));
+const completo = () => tem('completo');
+const hk = () => 'hist_' + (S.user ? S.user.email : 'x');
+function novoHist() { return { sims: {}, resp: {}, erros: [], turbo: 0, gratis: false, vistos: [] }; }
+function salvarHist() { LS.set(hk(), S.hist); }
+
+const PLANOS_DEMO = { basico: ['basico'], completo: ['completo'], tudo: ['completo', 'vespera', 'flashcards', 'audio', 'baliza', 'recem', 'turbo', 'pratica'] };
+async function carregarAcessos() {
+  if (DEMO) { S.owned = LS.get('demo_owned', PLANOS_DEMO.basico); return true; }
+  const { data, error } = await sb.rpc('cnh_acessos', { p_email: S.user.email });
+  if (error) { toast('Sem conexão. Tente de novo em instantes.'); return false; }
+  S.owned = (data || []).map(r => typeof r === 'string' ? r : r.product_id);
+  return S.owned.length > 0;
+}
+
+// ====================== Utilidades ======================
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const L = i => 'ABCD'[i];
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function toast(t) {
+  let el = document.querySelector('.toast');
+  if (!el) { el = document.createElement('div'); el.className = 'toast'; document.body.appendChild(el); }
+  el.textContent = t; el.style.display = 'block';
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.style.display = 'none'; }, 3600);
+}
+function embaralhar(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const matCurta = m => m === 'Mecânica básica' ? 'Mecânica' : m;
+
+// Índice de todas as questões por id (para "revisar erros")
+const IDX = {};
+SIMS.forEach(s => s.q.forEach((q, i) => { IDX[`s${s.n}-${i}`] = { ...q, id: `s${s.n}-${i}` }; }));
+let BANCO = null;
+async function carregarBanco() {
+  if (BANCO) return BANCO;
+  await new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'dados/banco.js'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); });
+  BANCO = window.BANCO || [];
+  BANCO.forEach(q => { IDX[q.id] = q; });
+  return BANCO;
+}
+
+// ====================== Compra ======================
+function comprar(id) {
+  const url = CK[id];
+  if (url) { location.href = url; return; }
+  if (DEMO) {
+    const ids = id === 'leve5' ? EXTRAS.map(e => e.id) : id === 'turbo_mensal' ? ['turbo'] : [id];
+    ids.forEach(x => { if (!S.owned.includes(x)) S.owned.push(x); });
+    LS.set('demo_owned', S.owned);
+    toast('Liberado (modo de teste). No app real, abre o checkout.');
+    S.tela = id.startsWith('pratica') ? 'pratica' : id === 'audio' ? 'audios' : ids.includes('turbo') ? 'turbo' : id === 'completo' ? 'materiais' : (S.voltar === 'item' ? 'materiais' : S.voltar || 'materiais');
+    render(); window.scrollTo(0, 0); return;
+  }
+  toast('Link de compra ainda não configurado.');
+}
+
+// ====================== Prova (motor) ======================
+function iniciarSimulado(n, modo) {
+  const s = SIMS.find(x => x.n === n);
+  S.Q = { tipo: 'sim', n, titulo: `Simulado ${String(n).padStart(2, '0')}`, modo,
+          qs: s.q.map((q, i) => ({ ...q, id: `s${n}-${i}` })), resp: Array(s.q.length).fill(null), conf: [], i: 0, ini: Date.now(),
+          coment: completo() };
+  S.tela = 'prova';
+}
+async function iniciarTurbo(modo) {
+  const banco = await carregarBanco();
+  const vistos = new Set(S.hist.vistos);
+  const qs = [];
+  for (const [g, n] of Object.entries(COTA)) {
+    const doGrupo = banco.filter(q => q.g === g);
+    const novos = embaralhar(doGrupo.filter(q => !vistos.has(q.id)));
+    const velhos = embaralhar(doGrupo.filter(q => vistos.has(q.id)));
+    qs.push(...novos.concat(velhos).slice(0, n));
+  }
+  const final = qs.map(q => {
+    if (q.fixa) return { ...q };
+    const ordem = embaralhar([0, 1, 2, 3]);
+    return { ...q, a: ordem.map(i => q.a[i]), c: ordem.indexOf(q.c) };
+  });
+  // Legislação primeiro, como na prova; dentro de cada matéria, ordem aleatória
+  final.sort((a, b) => MATERIAS.indexOf(a.m) - MATERIAS.indexOf(b.m));
+  S.hist.vistos = S.hist.vistos.concat(final.map(q => q.id)).slice(-600);
+  if (!tem('turbo')) S.hist.gratis = true;
+  salvarHist();
+  S.Q = { tipo: 'turbo', titulo: 'Prova sorteada', modo, qs: final, resp: Array(final.length).fill(null), conf: [], i: 0, ini: Date.now(), coment: true };
+  S.tela = 'prova';
+}
+async function iniciarErros() {
+  await carregarBanco();
+  const ids = S.hist.erros.filter(id => IDX[id]).slice(-30);
+  if (!ids.length) { toast('Você ainda não tem erros para revisar.'); return; }
+  const qs = embaralhar(ids).map(id => ({ ...IDX[id] }));
+  S.Q = { tipo: 'erros', titulo: 'Revisão dos erros', modo: 'treino', qs, resp: Array(qs.length).fill(null), conf: [], i: 0, ini: Date.now(), coment: true };
+  S.tela = 'prova';
+}
+function registrar(q, certo) {
+  const r = S.hist.resp[q.id] || [0, 0];
+  r[0]++; if (certo) r[1]++;
+  S.hist.resp[q.id] = r;
+  const e = new Set(S.hist.erros);
+  if (certo) e.delete(q.id); else e.add(q.id);
+  S.hist.erros = [...e];
+}
+function entregar() {
+  const Q = S.Q;
+  let ac = 0;
+  Q.qs.forEach((q, i) => { const ok = Q.resp[i] === q.c; if (ok) ac++; if (Q.modo === 'prova' || Q.conf[i]) registrar(q, ok); else if (Q.resp[i] !== null) registrar(q, ok); });
+  Q.acertos = ac; Q.fim = Date.now();
+  if (Q.tipo === 'sim') {
+    const ant = S.hist.sims[Q.n];
+    S.hist.sims[Q.n] = { a: ac, melhor: Math.max(ac, ant ? ant.melhor : 0), vezes: (ant ? ant.vezes : 0) + 1, data: Date.now() };
+  }
+  if (Q.tipo === 'turbo') { S.hist.turbo++; if (!tem('turbo')) S.hist.gratis = true; }
+  salvarHist();
+  S.tela = 'resultado';
+}
+
+// ====================== Telas ======================
+function topo(titulo, sub, voltar) {
+  return `<div class="top">${voltar ? `<button class="voltar" data-go="${voltar}">‹ Voltar</button>` : `<div class="row"><div class="logo"><i>CNH</i>CNH de Primeira</div><button class="pill" style="background:rgba(255,255,255,.15);color:#fff" data-go="conta">Conta</button></div>`}
+    ${titulo ? `<h1 style="font-size:23px;margin-top:${voltar ? 4 : 18}px">${titulo}</h1>` : ''}${sub ? `<div style="opacity:.85;font-size:14px;margin-top:4px">${sub}</div>` : ''}</div>`;
+}
+function nav(on) {
+  const b = (id, ic, t) => `<button class="${on === id ? 'on' : ''}" data-go="${id}"><span>${ic}</span>${t}</button>`;
+  return `<nav class="nav"><div>${b('inicio', '🏠', 'Início')}${b('simulados', '📝', 'Simulados')}${b('materiais', '📚', 'Materiais')}${b('turbo', '🔁', 'Ilimitado')}${b('loja', '🛒', 'Loja')}</div></nav>`;
+}
+const demoBar = () => DEMO ? `<div class="demo">Modo de teste: acessos simulados neste aparelho</div>` : '';
+const rodape = `<div class="rod">Material de estudo independente. Não somos órgão público nem temos vínculo com o Detran.</div>`;
+
+function stats() {
+  const feitos = Object.keys(S.hist.sims).length;
+  const notas = Object.values(S.hist.sims).map(x => x.a);
+  const media = notas.length ? Math.round(notas.reduce((a, b) => a + b, 0) / notas.length) : 0;
+  const aprov = notas.filter(a => a >= APROVA).length;
+  let prox = SIMS.find(s => !S.hist.sims[s.n]);
+  return { feitos, media, aprov, prox: prox ? prox.n : 1 };
+}
+function porMateria() {
+  const m = {};
+  for (const [id, [t, ok]] of Object.entries(S.hist.resp)) {
+    const q = IDX[id]; if (!q) continue;
+    const k = q.m; m[k] = m[k] || [0, 0]; m[k][0] += t; m[k][1] += ok;
+  }
+  return m;
+}
+
+function telaLogin() {
+  return `${demoBar()}<div class="top" style="padding:34px 22px 40px"><div class="logo"><i>CNH</i>CNH de Primeira</div>
+    <h1 style="font-size:26px;margin-top:22px">Seu treino para passar na teórica</h1>
+    <div style="opacity:.85;margin-top:8px">Entre com o e-mail que você usou na compra.</div></div>
+    <div class="wrap"><div class="card">
+      <label class="pp" style="font-size:15px">Seu e-mail</label>
+      <input id="email" class="campo" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
+      ${DEMO ? `<div class="muted" style="margin-bottom:8px">Plano para testar:</div><div class="seg" style="margin-bottom:14px">${['basico', 'completo', 'tudo'].map(p => `<button data-plano="${p}" class="${(S.planoDemo || 'basico') === p ? 'on' : ''}">${{ basico: 'Básico', completo: 'Completo', tudo: 'Tudo' }[p]}</button>`).join('')}</div>` : ''}
+      <button class="btn azul" data-act="entrar">Entrar</button>
+      <p class="muted" style="text-align:center;margin:12px 0 0">Não precisa de senha.</p>
+    </div></div>${rodape}`;
+}
+
+function telaInicio() {
+  const st = stats();
+  const pct = Math.round(st.feitos / SIMS.length * 100);
+  const pm = porMateria();
+  let pior = null;
+  for (const [k, [t, ok]] of Object.entries(pm)) if (t >= 6 && (!pior || ok / t < pior[1])) pior = [k, ok / t];
+  const travados = [!completo() && 'completo', ...EXTRAS.filter(e => !tem(e.id)).map(e => e.id), !tem('turbo') && 'turbo', !tem('pratica') && 'pratica'].filter(Boolean);
+  return `${demoBar()}<div class="top"><div class="row"><div class="logo"><i>CNH</i>CNH de Primeira</div><button class="pill" style="background:rgba(255,255,255,.15);color:#fff" data-go="conta">Conta</button></div>
+    <h1 style="font-size:22px;margin-top:18px">Bora treinar! 🚦</h1>
+    <div style="opacity:.85;font-size:14px;margin-top:2px">${st.feitos ? `Você fez ${st.feitos} de ${SIMS.length} simulados` : 'Comece pelo Simulado 01'}</div>
+    <div class="prog"><b style="width:${pct}%"></b></div>
+    <div class="kpis"><div class="kpi"><b>${st.feitos}</b><span>feitos</span></div><div class="kpi"><b>${st.feitos ? st.media : '–'}</b><span>média /30</span></div><div class="kpi"><b>${st.aprov}</b><span>aprovados</span></div></div></div>
+  <div class="wrap">
+    <div class="card"><div class="muted">Próximo passo</div><h2 style="font-size:19px;margin:4px 0 12px">Simulado ${String(st.prox).padStart(2, '0')}</h2>
+      <button class="btn" data-sim="${st.prox}">Começar agora</button></div>
+    ${pior ? `<div class="card" style="border-left:5px solid var(--verm)"><b>Seu ponto fraco: ${esc(pior[0])}</b><div class="muted">Você acerta ${Math.round(pior[1] * 100)}% nessa matéria. ${completo() ? 'Leia o Resumo Express dela antes do próximo simulado.' : 'Revise os comentários das questões que errou.'}</div></div>` : ''}
+    <div class="card"><b class="pp">Método S.E.R.</b><div class="muted">Faça assim e você chega na prova sabendo o formato.</div>
+      <div class="ser"><div><b>Simula</b>faz a prova inteira</div><div><b>Erra</b>confere o gabarito</div><div><b>Revisa</b>estuda só o que errou</div></div></div>
+    <div class="grid2">
+      <button class="tile" data-go="simulados"><span class="ic">📝</span><b>30 Simulados</b><span>Treine no formato da prova</span></button>
+      <button class="tile" data-go="materiais"><span class="ic">📚</span><b>Materiais</b><span>PDFs, bônus e extras</span></button>
+      <button class="tile" data-${tem('audio') ? 'go="audios"' : 'item="audio"'}><span class="ic">🎧</span><b>Teórica em Áudio</b><span>Ouça no ônibus</span>${tem('audio') ? '' : '<span class="lock">🔒</span>'}</button>
+      <button class="tile" data-go="turbo"><span class="ic">🔁</span><b>Simulado Ilimitado</b><span>Provas novas sempre</span>${tem('turbo') ? '' : '<span class="lock">🔒</span>'}</button>
+    </div>
+    <button class="item${tem('pratica') ? '' : ' trava'}" data-go="pratica"><div class="ic">🎬</div><div class="tx"><b>Prova Prática Aprovada</b><span>${tem('pratica') ? '6 vídeo-aulas + guia ilustrado' : 'A prova prática pela regra nova de 2026'}</span></div>${tem('pratica') ? '<span class="dir">›</span>' : '<span>🔒</span>'}</button>
+    ${travados.length ? `<div class="sec">Libere mais <small>${travados.length} disponíveis</small></div>
+      ${travados.slice(0, 3).map(id => itemLoja(id)).join('')}<button class="btn claro" data-go="loja">Ver todos</button>` : ''}
+  </div>${rodape}${nav('inicio')}`;
+}
+
+function itemLoja(id) {
+  if (id === 'completo') return `<button class="item trava" data-item="completo"><div class="ic">⭐</div><div class="tx"><b>Plano Completo</b><span>Gabarito comentado + 5 bônus</span></div><span class="preco">R$ 9,90</span></button>`;
+  if (id === 'pratica') return `<button class="item trava" data-go="pratica"><div class="ic">🎬</div><div class="tx"><b>Prova Prática Aprovada</b><span>6 vídeo-aulas + guia, regra nova de 2026</span></div><span class="preco">R$ 27,90</span></button>`;
+  if (id === 'turbo') return `<button class="item trava" data-go="turbo"><div class="ic">🔁</div><div class="tx"><b>Simulado Ilimitado</b><span>Prova nova a cada clique + seus pontos fracos</span></div><span class="preco">R$ 47,90/ano</span></button>`;
+  const e = EXTRAS.find(x => x.id === id);
+  return `<button class="item trava" data-item="${id}"><div class="ic">${e.ic}</div><div class="tx"><b>${e.t}</b><span>${e.d}</span></div><span class="preco">${e.preco}</span></button>`;
+}
+
+function telaSimulados() {
+  return `${demoBar()}${topo('30 Simulados', 'Cada um tem 30 questões, como a prova. Passa com 20.')}
+  <div class="wrap"><div class="card"><div class="sims">${SIMS.map(s => {
+    const h = S.hist.sims[s.n];
+    return `<button class="sim ${h ? (h.melhor >= APROVA ? 'ok' : 'no') : ''}" data-sim="${s.n}">${String(s.n).padStart(2, '0')}${h ? `<small>${h.melhor}/30</small>` : ''}</button>`;
+  }).join('')}</div>
+  <div class="muted" style="margin-top:12px">Verde: aprovado (20 ou mais). Vermelho: refaça depois de revisar.</div></div>
+  ${completo() ? '' : `<div class="teaser"><b>📖 Quer saber o porquê de cada resposta?</b><br>No Plano Completo, toda questão vem com a explicação logo depois que você responde.<div style="margin-top:10px"><button class="btn" data-item="completo">Ver o Plano Completo</button></div></div>`}
+  </div>${rodape}${nav('simulados')}`;
+}
+
+function telaEscolha() {
+  const n = S.item; const h = S.hist.sims[n];
+  return `${demoBar()}${topo(`Simulado ${String(n).padStart(2, '0')}`, h ? `Sua melhor nota: ${h.melhor}/30 (${h.vezes}x)` : '30 questões · passa com 20', 'simulados')}
+  <div class="wrap">
+    <button class="item" data-start="treino"><div class="ic">✅</div><div class="tx"><b>Modo treino</b><span>Vê se acertou logo depois de cada questão${completo() ? ', com explicação' : ''}</span></div><span class="dir">›</span></button>
+    <button class="item" data-start="prova"><div class="ic">⏱️</div><div class="tx"><b>Modo prova</b><span>Igual ao dia: só vê o resultado no final, com cronômetro</span></div><span class="dir">›</span></button>
+    <a class="item" href="${completo() ? 'arquivos/completo' : 'arquivos/basico'}/simulado_${String(n).padStart(2, '0')}.pdf" target="_blank" rel="noopener"><div class="ic">🖨️</div><div class="tx"><b>Baixar em PDF</b><span>Para imprimir e fazer no papel</span></div><span class="dir">›</span></a>
+  </div>${rodape}${nav('simulados')}`;
+}
+
+function telaProva() {
+  const Q = S.Q, q = Q.qs[Q.i], r = Q.resp[Q.i], conf = Q.conf[Q.i];
+  const treino = Q.modo === 'treino';
+  const mostrar = treino && conf;
+  const alts = q.a.map((t, k) => {
+    let c = '';
+    if (mostrar) { if (k === q.c) c = 'cert'; else if (k === r) c = 'err'; }
+    else if (k === r) c = 'sel';
+    return `<button class="alt ${c}" data-alt="${k}" ${mostrar ? 'disabled' : ''}><span class="l">${L(k)}</span><span>${esc(t)}</span></button>`;
+  }).join('');
+  let exp = '';
+  if (mostrar) {
+    const ok = r === q.c;
+    const cab = ok ? '✅ Acertou!' : `❌ Resposta certa: ${L(q.c)}`;
+    exp = Q.coment ? `<div class="exp ${ok ? 'ok' : 'no'}"><b>${cab}</b><div style="margin-top:6px">${esc(q.e)}</div></div>`
+      : `<div class="exp ${ok ? 'ok' : 'no'}"><b>${cab}</b></div><div class="teaser"><b>🔒 Por que essa é a certa?</b><div class="blur">A resposta certa é essa porque o Código de Trânsito diz que, nessa situação, o condutor deve…</div><button class="btn" data-item="completo">Liberar as explicações · R$ 9,90</button></div>`;
+  }
+  const ult = Q.i === Q.qs.length - 1;
+  let botoes;
+  if (treino) {
+    botoes = !conf ? `<button class="btn azul" data-act="conferir" ${r === null ? 'disabled' : ''}>Conferir</button>`
+      : (ult ? `<button class="btn verde" data-act="entregar">Ver meu resultado</button>` : `<button class="btn azul" data-act="prox">Próxima ›</button>`);
+  } else {
+    botoes = `<div class="navq"><button class="btn claro" data-act="ant" ${Q.i ? '' : 'disabled'}>‹ Anterior</button>${ult ? `<button class="btn verde" data-act="entregar">Entregar</button>` : `<button class="btn azul" data-act="prox">Próxima ›</button>`}</div>`;
+  }
+  const respondidas = Q.resp.filter(x => x !== null).length;
+  return `<div class="top"><button class="voltar" data-act="sair">✕ Sair</button>
+    <div class="qhead"><b class="pp" style="font-size:16px">${Q.titulo}</b><span>${treino ? `${Q.i + 1} de ${Q.qs.length}` : `<span class="timer" id="timer">0:00</span>`}</span></div>
+    <div class="qbar">${Q.qs.map((_, k) => `<i class="${k === Q.i ? 'a' : (Q.resp[k] !== null ? 'f' : '')}"></i>`).join('')}</div></div>
+  <div class="wrap">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span class="pill">${esc(matCurta(q.m))}</span><span class="muted">Questão ${Q.i + 1}</span></div>
+      ${q.placa && PLACAS[q.placa] ? `<div class="placa">${PLACAS[q.placa].svg}</div>` : ''}
+      <div class="qtext">${esc(q.p)}</div>
+      ${alts}${exp}${botoes}
+    </div>
+    ${treino ? '' : `<div class="card"><div class="muted">Respondidas: ${respondidas} de ${Q.qs.length}. Toque num número para ir até ela.</div>
+      <div class="mapa">${Q.qs.map((_, k) => `<button class="${Q.resp[k] !== null ? 'r' : ''} ${k === Q.i ? 'at' : ''}" data-ir="${k}">${k + 1}</button>`).join('')}</div></div>`}
+  </div>`;
+}
+
+function telaResultado() {
+  const Q = S.Q, ac = Q.acertos, tot = Q.qs.length;
+  const aprovado = Q.tipo !== 'erros' && ac >= Math.ceil(tot * 2 / 3);
+  const m = {};
+  Q.qs.forEach((q, i) => { m[q.m] = m[q.m] || [0, 0]; m[q.m][0]++; if (Q.resp[i] === q.c) m[q.m][1]++; });
+  const errs = Q.qs.map((q, i) => ({ q, i, r: Q.resp[i] })).filter(x => x.r !== x.q.c);
+  const tempo = Math.round(((Q.fim || Date.now()) - Q.ini) / 1000);
+  const cor = Q.tipo === 'erros' ? 'var(--azul)' : (aprovado ? 'var(--verde)' : 'var(--verm)');
+  return `${demoBar()}<div class="top"><button class="voltar" data-go="${Q.tipo === 'sim' ? 'simulados' : 'turbo'}">‹ Voltar</button><h1 style="font-size:21px;margin-top:4px">${Q.titulo}</h1></div>
+  <div class="wrap">
+    <div class="card res"><div class="big" style="color:${cor}">${ac}<span style="font-size:26px;color:var(--cinza)">/${tot}</span></div>
+      <h2 style="font-size:20px;margin:10px 0 4px">${Q.tipo === 'erros' ? (ac === tot ? 'Você acertou todas as que tinha errado! 🎉' : 'Revisão feita') : aprovado ? 'Aprovado! 🎉' : 'Ainda não. Bora revisar!'}</h2>
+      <div class="muted">${Q.tipo === 'erros' ? 'As que você acertou agora saem da sua lista de erros.' : `Na prova, passa com 20 de 30. Tempo: ${mmss(tempo)}.`}</div></div>
+    <div class="card"><b class="pp">Por matéria</b><div style="margin-top:12px">${Object.entries(m).map(([k, [t, ok]]) => {
+      const p = Math.round(ok / t * 100);
+      return `<div class="mrow"><div class="t"><span>${esc(k)}</span><span>${ok}/${t}</span></div><div class="barra"><b style="width:${p}%;background:${p >= 70 ? 'var(--verde)' : p >= 50 ? 'var(--amarelo)' : 'var(--verm)'}"></b></div></div>`;
+    }).join('')}</div></div>
+    ${errs.length ? `<div class="sec">O que você errou <small>${errs.length}</small></div>${errs.map(({ q, i, r }) => `<div class="card">
+      <div class="muted">Questão ${i + 1} · ${esc(matCurta(q.m))}</div>
+      ${q.placa && PLACAS[q.placa] ? `<div class="placa" style="width:84px;height:84px">${PLACAS[q.placa].svg}</div>` : ''}
+      <div style="font-weight:600;margin:4px 0 8px">${esc(q.p)}</div>
+      ${r !== null ? `<div style="color:var(--verm);font-size:14px">Você marcou ${L(r)}: ${esc(q.a[r])}</div>` : `<div style="color:var(--verm);font-size:14px">Em branco</div>`}
+      <div style="color:var(--verde);font-size:14px;font-weight:600;margin-top:4px">Certa ${L(q.c)}: ${esc(q.a[q.c])}</div>
+      ${Q.coment ? `<div class="exp ok" style="margin:10px 0 0">${esc(q.e)}</div>` : ''}</div>`).join('')}
+      ${Q.coment ? '' : `<div class="teaser"><b>🔒 Entenda cada erro</b><br>No Plano Completo, cada questão tem a explicação do porquê, como num professor do lado.<div style="margin-top:10px"><button class="btn" data-item="completo">Liberar por R$ 9,90</button></div></div>`}` : ''}
+    ${Q.tipo === 'sim' ? `<button class="btn azul" data-sim="${Math.min(Q.n + 1, SIMS.length)}" style="margin-bottom:10px">${Q.n < SIMS.length ? 'Próximo simulado' : 'Ver simulados'}</button><button class="btn claro" data-go="simulados">Voltar aos simulados</button>`
+      : `<button class="btn azul" data-go="turbo">Voltar ao Ilimitado</button>`}
+  </div>${rodape}`;
+}
+
+function telaMateriais() {
+  const pasta = completo() ? 'completo' : 'basico';
+  return `${demoBar()}${topo('Materiais', 'Tudo o que você tem, para ler e imprimir')}
+  <div class="wrap">
+    <div class="sec">Simulados em PDF <small>${completo() ? 'com gabarito comentado' : 'com gabarito'}</small></div>
+    <details class="card"><summary style="font-weight:600;cursor:pointer">📄 Os 30 simulados para imprimir</summary><div style="margin-top:12px">
+      ${SIMS.map(s => `<a class="item" href="arquivos/${pasta}/simulado_${String(s.n).padStart(2, '0')}.pdf" target="_blank" rel="noopener"><div class="ic">📄</div><div class="tx"><b>Simulado ${String(s.n).padStart(2, '0')}</b><span>${completo() ? '10' : '7'} páginas</span></div><span class="dir">⤓</span></a>`).join('')}</div></details>
+    <div class="sec">Bônus do Completo <small>${completo() ? 'liberados' : '🔒 5 bônus'}</small></div>
+    ${BONUS.map(b => completo()
+      ? `<a class="item" href="${b.pdf}" target="_blank" rel="noopener"><div class="ic">${b.ic}</div><div class="tx"><b>${b.t}</b><span>${b.d} · ${b.pag} pág.</span></div><span class="dir">›</span></a>`
+      : `<button class="item trava" data-item="completo"><div class="ic">${b.ic}</div><div class="tx"><b>${b.t}</b><span>${b.d}</span></div><span>🔒</span></button>`).join('')}
+    <div class="sec">Extras</div>
+    ${EXTRAS.map(e => tem(e.id)
+      ? (e.audio ? `<button class="item" data-go="audios"><div class="ic">${e.ic}</div><div class="tx"><b>${e.t}</b><span>${e.d}</span></div><span class="dir">›</span></button>`
+        : `<a class="item" href="${e.pdf}" target="_blank" rel="noopener"><div class="ic">${e.ic}</div><div class="tx"><b>${e.t}</b><span>${e.d} · ${e.pag} pág.</span></div><span class="dir">›</span></a>`)
+      : itemLoja(e.id)).join('')}
+    <div class="sec">Prova Prática</div>
+    ${tem('pratica') || tem('pratica_pdf') ? `<button class="item" data-go="pratica"><div class="ic">🎬</div><div class="tx"><b>Prova Prática Aprovada</b><span>${tem('pratica') ? '6 vídeo-aulas + guia ilustrado' : 'Guia ilustrado · 16 pág.'}</span></div><span class="dir">›</span></button>` : itemLoja('pratica')}
+  </div>${rodape}${nav('materiais')}`;
+}
+
+function telaAudios() {
+  if (!tem('audio')) { S.item = 'audio'; return telaItem(); }
+  return `${demoBar()}${topo('Teórica em Áudio', 'Uma faixa por dia. Na véspera, ouça a 7 duas vezes.', 'materiais')}
+  <div class="wrap">${FAIXAS.map(f => `<div class="faixa"><b>${String(f.n).padStart(2, '0')} · ${esc(f.t)}</b> <span class="muted">${mmss(f.d)}</span>
+    <audio controls preload="none" src="${f.src}"></audio></div>`).join('')}</div>${rodape}${nav('materiais')}`;
+}
+
+function telaItem() {
+  const id = S.item;
+  if (id === 'completo') {
+    return `${demoBar()}${topo('Plano Completo', 'Para quem quer entender, não decorar', S.voltar)}
+    <div class="wrap"><div class="oferta"><h3>Tudo do Básico, mais:</h3><ul>
+      <li><b>Gabarito comentado</b>: a explicação de cada uma das 900 questões, aqui no app e no PDF</li>
+      ${BONUS.map(b => `<li>${b.ic} ${b.t}</li>`).join('')}</ul>
+      <div style="margin-bottom:12px"><span class="de">R$ 16,90</span><b class="pp" style="font-size:26px">R$ 9,90</b> <span style="font-size:13px;opacity:.8">só a diferença, para quem já é aluno</span></div>
+      <button class="btn" data-buy="completo">Quero o Completo</button></div></div>${rodape}`;
+  }
+  const e = EXTRAS.find(x => x.id === id);
+  return `${demoBar()}${topo(e.t, e.d, S.voltar)}
+  <div class="wrap"><div class="oferta"><div style="font-size:40px">${e.ic}</div><h3>${e.t}</h3><ul>${e.pontos.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div style="margin-bottom:12px"><b class="pp" style="font-size:26px">${e.preco}</b> <span style="font-size:13px;opacity:.8">pagamento único, acesso aqui no app</span></div>
+    <button class="btn" data-buy="${e.id}">Liberar agora</button></div>
+    ${EXTRAS.filter(x => !tem(x.id)).length >= 3 ? `<div class="card"><b>💡 Leve os 5 extras por R$ 12,90</b><div class="muted">Véspera, Flashcards, Áudio, Baliza e Recém-Habilitado juntos.</div><button class="btn claro" style="margin-top:10px" data-buy="leve5">Quero os 5</button></div>` : ''}
+  </div>${rodape}`;
+}
+
+function telaLoja() {
+  const disp = [!completo() && 'completo', ...EXTRAS.filter(e => !tem(e.id)).map(e => e.id), !tem('turbo') && 'turbo', !tem('pratica') && 'pratica'].filter(Boolean);
+  const meus = [completo() ? 'Plano Completo' : 'Plano Básico', ...EXTRAS.filter(e => tem(e.id)).map(e => e.t), tem('turbo') && 'Simulado Ilimitado', tem('pratica') ? 'Prova Prática Aprovada' : tem('pratica_pdf') && 'Prova Prática Aprovada (guia em PDF)'].filter(Boolean);
+  return `${demoBar()}${topo('Loja', 'Libere mais materiais aqui mesmo, sem sair do app')}
+  <div class="wrap">
+    ${disp.length ? `<div class="sec">Disponíveis</div>${disp.map(itemLoja).join('')}` : `<div class="card">Você já tem tudo o que está disponível. 🎉</div>`}
+    <div class="sec">Em breve</div>
+    ${EM_BREVE.map(x => `<div class="item" style="opacity:.75"><div class="ic">${x.ic}</div><div class="tx"><b>${x.t}</b><span>${x.d}</span></div><span class="pill am">em breve</span></div>`).join('')}
+    <div class="sec">Seus acessos</div><div class="card">${meus.map(t => `<div style="padding:4px 0">✅ ${esc(t)}</div>`).join('')}</div>
+  </div>${rodape}${nav('loja')}`;
+}
+
+function telaPratica() {
+  const AU = window.AULAS_PRATICA || [];
+  const guia = `<a class="item" href="${PRATICA.pdf}" target="_blank" rel="noopener"><div class="ic">📘</div><div class="tx"><b>Guia ilustrado</b><span>16 páginas · regra nacional 2026</span></div><span class="dir">⤓</span></a>`;
+  if (tem('pratica')) return `${demoBar()}${topo('Prova Prática Aprovada', 'Assista na ordem. Na véspera, reveja a aula 6.', 'inicio')}
+    <div class="wrap">${AU.map(a => `<div class="card" style="padding:12px"><b>Aula ${a.n} · ${esc(a.t)}</b> <span class="muted">${mmss(a.d)}</span>
+      <video controls preload="none" playsinline poster="${a.capa}" src="${a.src}" style="width:100%;border-radius:10px;margin-top:8px;background:#0E2A47;aspect-ratio:16/9"></video></div>`).join('')}
+      <div class="sec">Para revisar</div>${guia}</div>${rodape}${nav('materiais')}`;
+  const oferta = `<div class="oferta"><div style="font-size:40px">🎬</div><h3>Prova Prática Aprovada</h3><ul>${PRATICA.pontos.map(p => `<li>${p}</li>`).join('')}</ul>
+    <div style="margin-bottom:12px"><b class="pp" style="font-size:26px">R$ 27,90</b> <span style="font-size:13px;opacity:.8">pagamento único, acesso aqui no app</span></div>
+    <button class="btn" data-buy="pratica">Liberar as vídeo-aulas</button></div>`;
+  if (tem('pratica_pdf')) return `${demoBar()}${topo('Prova Prática Aprovada', 'Seu guia ilustrado está liberado', 'inicio')}
+    <div class="wrap">${guia}<div class="sec">Quer ver em vídeo?</div>${oferta}</div>${rodape}${nav('materiais')}`;
+  return `${demoBar()}${topo('Prova Prática Aprovada', 'A prova prática mudou em 2026. Chegue sabendo o que soma ponto.', 'inicio')}
+    <div class="wrap">${oferta}
+    <div class="card"><b>Prefere só ler?</b><div class="muted" style="margin:4px 0 12px">Leve só o guia ilustrado em PDF, sem as vídeo-aulas.</div><button class="btn claro" data-buy="pratica_pdf">Só o guia · R$ 17,90</button></div>
+    </div>${rodape}${nav('materiais')}`;
+}
+
+function telaTurbo() {
+  const dono = tem('turbo');
+  const pm = porMateria();
+  const linhas = MATERIAS.map(k => { const [t, ok] = pm[k] || [0, 0]; return [k, t, ok]; });
+  const temDados = linhas.some(l => l[1]);
+  const graf = `<div class="card"><b class="pp">Seu desempenho por matéria</b><div class="muted" style="margin-bottom:12px">Soma de tudo o que você já respondeu no app.</div>
+    ${temDados ? linhas.map(([k, t, ok]) => { const p = t ? Math.round(ok / t * 100) : 0; return `<div class="mrow"><div class="t"><span>${k}</span><span>${t ? p + '%' : '–'}</span></div><div class="barra"><b style="width:${p}%;background:${p >= 70 ? 'var(--verde)' : p >= 50 ? 'var(--amarelo)' : 'var(--verm)'}"></b></div></div>`; }).join('') : '<div class="muted">Faça um simulado para ver aqui.</div>'}</div>`;
+  if (dono) {
+    return `${demoBar()}${topo('Simulado Ilimitado', 'Uma prova nova a cada clique, sorteada de 895 questões')}
+    <div class="wrap">
+      <div class="card"><b class="pp">Gerar prova nova</b><div class="muted" style="margin:4px 0 12px">30 questões na proporção da prova, priorizando as que você ainda não viu.</div>
+        <div class="navq"><button class="btn azul" data-turbo="treino">Modo treino</button><button class="btn" data-turbo="prova">Modo prova ⏱️</button></div></div>
+      <button class="item" data-act="erros"><div class="ic">🎯</div><div class="tx"><b>Revisar meus erros</b><span>${S.hist.erros.length} questões que você errou e ainda não acertou</span></div><span class="dir">›</span></button>
+      ${graf}<div class="muted" style="text-align:center">Provas geradas: ${S.hist.turbo}</div>
+    </div>${rodape}${nav('turbo')}`;
+  }
+  return `${demoBar()}${topo('Simulado Ilimitado', 'Para treinar até a prova, quantas vezes precisar')}
+  <div class="wrap">
+    <div class="oferta"><h3>Prova nova toda vez que você quiser</h3><ul>
+      <li>Banco com <b>895 questões</b>, sorteadas na proporção da prova</li>
+      <li>Modo prova com cronômetro, igual ao dia</li>
+      <li>Explicação em todas as questões</li>
+      <li>Mostra a matéria em que você mais erra</li>
+      <li><b>Revisão automática</b> só do que você errou</li>
+      <li>12 meses de acesso: serve se precisar refazer a prova</li></ul>
+      <button class="btn" data-buy="turbo">Assinar por R$ 47,90/ano</button>
+      <button class="btn claro" style="margin-top:10px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" data-buy="turbo_mensal">Prefiro mensal: R$ 9,90/mês</button></div>
+    ${S.hist.gratis ? '' : `<div class="card"><b>Experimente grátis</b><div class="muted" style="margin:4px 0 12px">Gere 1 prova sorteada agora, com explicação em todas as questões.</div><button class="btn azul" data-turbo="treino">Gerar minha prova grátis</button></div>`}
+    ${graf}
+  </div>${rodape}${nav('turbo')}`;
+}
+
+function telaConta() {
+  return `${demoBar()}${topo('Sua conta', esc(S.user.email), 'inicio')}
+  <div class="wrap">
+    ${CFG.instagram ? `<a class="item" href="${CFG.instagram}" target="_blank" rel="noopener"><div class="ic">📸</div><div class="tx"><b>Siga no Instagram</b><span>Placa do dia, pegadinha do dia e dicas</span></div><span class="dir">›</span></a>` : ''}
+    ${CFG.suporte ? `<a class="item" href="${CFG.suporte}" target="_blank" rel="noopener"><div class="ic">💬</div><div class="tx"><b>Suporte</b><span>Fale com a gente</span></div><span class="dir">›</span></a>` : ''}
+    <div class="card"><b>Instale no celular</b><div class="muted">No Android: menu ⋮ → "Adicionar à tela inicial". No iPhone: botão Compartilhar → "Adicionar à Tela de Início".</div></div>
+    <button class="item" data-act="zerar"><div class="ic">♻️</div><div class="tx"><b>Zerar meu progresso</b><span>Apaga notas e erros deste aparelho</span></div></button>
+    <button class="btn claro" data-act="sair_conta">Sair</button>
+  </div>${rodape}`;
+}
+
+// ====================== Render / eventos ======================
+let timerId = null;
+function render() {
+  const t = S.tela;
+  const html = t === 'login' ? telaLogin() : t === 'inicio' ? telaInicio() : t === 'simulados' ? telaSimulados() : t === 'escolha' ? telaEscolha()
+    : t === 'prova' ? telaProva() : t === 'resultado' ? telaResultado() : t === 'materiais' ? telaMateriais() : t === 'audios' ? telaAudios()
+    : t === 'item' ? telaItem() : t === 'loja' ? telaLoja() : t === 'turbo' ? telaTurbo() : t === 'pratica' ? telaPratica() : t === 'conta' ? telaConta()
+    : `<div class="wrap" style="padding-top:40vh;text-align:center" class="muted">Carregando…</div>`;
+  document.getElementById('app').innerHTML = html;
+  clearInterval(timerId);
+  if (t === 'prova' && S.Q.modo === 'prova') {
+    const tick = () => { const el = document.getElementById('timer'); if (el) el.textContent = mmss(Math.round((Date.now() - S.Q.ini) / 1000)); };
+    tick(); timerId = setInterval(tick, 1000);
+  }
+}
+function ir(tela) { if (tela !== 'item') S.voltar = S.tela === 'item' ? S.voltar : S.tela; S.tela = tela; render(); window.scrollTo(0, 0); }
+
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-go],[data-sim],[data-start],[data-alt],[data-act],[data-ir],[data-item],[data-buy],[data-turbo],[data-plano]');
+  if (!el || el.disabled) return;
+  const d = el.dataset;
+  if (d.plano) { S.planoDemo = d.plano; render(); return; }
+  if (d.go) return ir(d.go);
+  if (d.sim) { S.item = +d.sim; return ir('escolha'); }
+  if (d.start) { iniciarSimulado(S.item, d.start); render(); window.scrollTo(0, 0); return; }
+  if (d.item) { S.voltar = S.tela; S.item = d.item; S.tela = 'item'; render(); window.scrollTo(0, 0); return; }
+  if (d.buy) return comprar(d.buy);
+  if (d.turbo) {
+    if (!tem('turbo') && S.hist.gratis) { toast('Sua prova grátis já foi usada.'); return; }
+    await iniciarTurbo(d.turbo); render(); window.scrollTo(0, 0); return;
+  }
+  const Q = S.Q;
+  if (d.alt !== undefined) { if (Q.modo === 'treino' && Q.conf[Q.i]) return; Q.resp[Q.i] = +d.alt; render(); return; }
+  if (d.ir !== undefined) { Q.i = +d.ir; render(); window.scrollTo(0, 0); return; }
+  switch (d.act) {
+    case 'conferir': Q.conf[Q.i] = true; render(); { const x = document.querySelector('.exp'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return;
+    case 'prox': Q.i++; render(); window.scrollTo(0, 0); return;
+    case 'ant': Q.i--; render(); window.scrollTo(0, 0); return;
+    case 'entregar': {
+      const vazias = Q.resp.filter(x => x === null).length;
+      if (Q.modo === 'prova' && vazias && !confirm(`Ainda tem ${vazias} em branco. Entregar mesmo assim?`)) return;
+      entregar(); render(); window.scrollTo(0, 0); return;
+    }
+    case 'sair': if (confirm('Sair desta prova? As respostas dela não serão salvas.')) { S.tela = Q.tipo === 'sim' ? 'simulados' : 'turbo'; S.Q = null; render(); } return;
+    case 'erros': await iniciarErros(); render(); window.scrollTo(0, 0); return;
+    case 'zerar': if (confirm('Apagar todas as suas notas e erros deste aparelho?')) { S.hist = novoHist(); salvarHist(); toast('Progresso zerado.'); render(); } return;
+    case 'sair_conta': LS.set('user', null); S.user = null; S.tela = 'login'; render(); return;
+    case 'entrar': {
+      const email = (document.getElementById('email').value || '').trim().toLowerCase();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { toast('Confira o e-mail digitado.'); return; }
+      S.user = { email };
+      if (DEMO) LS.set('demo_owned', PLANOS_DEMO[S.planoDemo || 'basico']);
+      if (!(await carregarAcessos())) { S.user = null; if (!DEMO) toast('Não achamos compra com esse e-mail. Use o mesmo e-mail da compra.'); return; }
+      LS.set('user', S.user); S.hist = LS.get(hk(), novoHist()); S.tela = 'inicio'; render(); return;
+    }
+  }
+});
+
+// ====================== Início ======================
+const qs = new URLSearchParams(location.search);
+if (DEMO && qs.get('plano') && PLANOS_DEMO[qs.get('plano')]) LS.set('demo_owned', PLANOS_DEMO[qs.get('plano')]);
+S.user = qs.get('email') ? { email: qs.get('email').trim().toLowerCase() } : LS.get('user', null);
+if (S.user && await carregarAcessos()) { LS.set('user', S.user); S.hist = LS.get(hk(), novoHist()); S.tela = 'inicio'; }
+else { S.user = null; S.tela = 'login'; }
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
