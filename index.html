@@ -203,17 +203,75 @@
   .up .preco s{font-size:18px;color:#999;font-weight:600;margin-right:6px}
   .up .sim{display:block;margin:14px 0 8px;background:var(--verde);color:#fff;text-decoration:none;font:800 18px Poppins;padding:15px;border-radius:14px;box-shadow:0 5px 0 var(--verde2)}
   .up .nao{background:none;border:0;color:#777;font:500 14px Inter;text-decoration:underline;cursor:pointer;padding:6px}
+
+  /* ===== v2: seções de produto ===== */
+  .faixa{font-size:13px;white-space:nowrap;overflow:hidden}
+  .hero .tag{font-size:12px;letter-spacing:.02em}
+  .lead{text-align:center;color:var(--cinza);font-size:17px;max-width:540px;margin:-8px auto 20px}
+  h2 .hl{color:var(--azul3)} .bg-azul h2 .hl{color:var(--amarelo)}
+  .bg-azul .lead{color:#C9D5E3}
+  .trilho.pags figure{flex:0 0 74%;max-width:310px}
+  .trilho.pags img{aspect-ratio:760/1075}
+  .trilho.pags figcaption{font-size:15px;color:var(--tinta)}
+  .soma{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .soma div{background:#fff;border-radius:14px;box-shadow:var(--sombra);padding:12px 4px;text-align:center;font-size:12.5px;line-height:1.25;color:var(--cinza);font-weight:600}
+  .soma b{display:block;font-family:Poppins;font-size:25px;color:var(--azul);line-height:1.15}
+  .mats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 14px;padding:4px 18px}
+  .mats::-webkit-scrollbar{display:none}
+  .mats button{flex:0 0 auto;border:2px solid var(--linha);background:#fff;color:var(--azul);border-radius:999px;font:700 14px Inter;padding:10px 14px;cursor:pointer}
+  .mats button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+  .mats button.ok::after{content:" ✓";color:var(--verde)} .mats button.er::after{content:" ✕";color:var(--verm)}
+  .quiz{border:3px solid var(--azul);padding:20px 18px}
+  .quiz .topo{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--cinza);font-weight:600;margin-bottom:10px}
+  .quiz .pl{width:112px;margin:4px auto 12px}
+  .quiz .q{font:700 18px/1.35 Poppins;margin-bottom:12px}
+  .quiz .alt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:12px;margin-bottom:8px;font:500 16px/1.35 Inter;color:var(--tinta);cursor:pointer}
+  .quiz .alt i{flex:0 0 28px;height:28px;border-radius:50%;border:2px solid #B9C4D2;display:grid;place-items:center;font:700 13px Inter}
+  .quiz .alt.ok{border-color:var(--verde);background:#E9F7EF}.quiz .alt.ok i{background:var(--verde);border-color:var(--verde);color:#fff}
+  .quiz .alt.er{border-color:var(--verm);background:#FCEBED}.quiz .alt.er i{background:var(--verm);border-color:var(--verm);color:#fff}
+  .quiz .exp{border-left:5px solid var(--verde);background:#E9F7EF;border-radius:10px;padding:12px 14px;font-size:15.5px;margin:12px 0}
+  .quiz .exp.er{border-color:var(--verm);background:#FCEBED}
+  .quiz .exp small{display:block;margin-top:8px;font-weight:700;color:var(--azul3);font-size:13.5px}
+  .quiz .prox{width:100%;border:0;border-radius:14px;background:var(--azul);color:#fff;font:700 17px Poppins;padding:14px;cursor:pointer}
+  .quiz .fim{text-align:center}.quiz .fim b{display:block;font:800 52px/1.1 Poppins;color:var(--azul)}
+  .placas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (min-width:620px){.placas{grid-template-columns:repeat(4,1fr)}}
+  .placas button{background:#fff;border:0;border-radius:16px;box-shadow:var(--sombra);padding:14px 6px 10px;cursor:pointer;font:700 13px/1.25 Inter;color:var(--tinta);min-height:148px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+  .placas img{width:74px;height:74px}
+  .placas span{display:grid;place-items:center;min-height:34px;width:100%}
+  .placas button:not(.on) span{background:var(--fundo);border-radius:8px;color:var(--azul3)}
+  .fone{width:min(290px,78%);margin:0 auto;border-radius:38px;background:#0A1622;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.45);border:2px solid #2B4666}
+  .fone video{display:block;width:100%;aspect-ratio:1/2;border-radius:28px;background:var(--fundo);object-fit:cover}
+  .princ{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);overflow:hidden;margin-bottom:14px}
+  .princ .foto{background:linear-gradient(160deg,#173C63,#0E2A47);height:215px;position:relative;overflow:hidden}
+  .princ .foto img{position:absolute;width:43%;border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+  .princ .foto img:nth-child(1){left:5%;top:34px;transform:rotate(-7deg)}.princ .foto img:nth-child(2){right:5%;top:34px;transform:rotate(7deg)}.princ .foto img:nth-child(3){left:28.5%;top:18px}
+  .princ .tx{padding:18px 18px 20px}.princ h3{font-size:21px;margin:4px 0 6px}.princ p{color:var(--cinza);font-size:16px}
+  .bon{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (min-width:620px){.bon{grid-template-columns:repeat(3,1fr)}}
+  .bon .princ{margin:0}.bon .foto{height:150px}.bon .foto img,.bon .foto img:nth-child(1){position:static;width:100%;transform:none;border-radius:0;box-shadow:none}
+  .bon .foto::after{content:"";position:absolute;inset:auto 0 0;height:40px;background:linear-gradient(transparent,rgba(14,42,71,.28))}
+  .bon .tx{padding:12px 12px 14px}.bon h3{font-size:16px}.bon p{font-size:14px;line-height:1.4}
+  .bon .larga{grid-column:1/-1}
+  @media (min-width:620px){.bon .larga{grid-column:auto}}
+  .passos{display:grid;gap:12px}.passos .regra .n{border-radius:50%;background:var(--amarelo)!important;color:var(--azul)}
+  .dor p.x{display:flex;gap:10px;font-size:17px}.dor p.x::before{content:"✕";flex:0 0 26px;height:26px;border-radius:50%;background:#FCE4E7;color:var(--verm);font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:1px}
+  .mock.kit{max-width:560px}.mock.kit img{aspect-ratio:4/3;object-fit:cover}
+  .up .mock.kit{max-width:285px}
+  .plano li.gift::before{content:"🎁";font-size:14px}
+  .plano li.nao{text-decoration:line-through}
+  .plano .dest{font:800 19px/1.25 Poppins;color:var(--verde2);margin:28px 0 14px}
 </style>
 </head>
 <body>
 
-<div class="faixa">⚡ Acesso na hora pelo app · a partir de <b>R$ 5,99</b> · Garantia de 7 dias</div>
+<div class="faixa">⚡ Acesso na hora · a partir de <b>R$ 5,99</b> · 7 dias de garantia</div>
 
 <!-- 1. TOPO -->
 <header class="hero" id="topo">
   <div class="wrap">
     <div class="logo"><i>CNH</i>CNH de Primeira</div>
-    <div class="center" style="margin-top:16px"><span class="tag">Prova teórica da CNH · atualizado para 2027</span></div>
+    <div class="center" style="margin-top:16px"><span class="tag">Prova teórica · atualizado para 2027</span></div>
     <h1>Faça a prova teórica <span class="hl">30 vezes</span> antes do dia de verdade</h1>
     <!-- VSL curta do entregável (60–90 s, vertical). Enquanto não existir, aparece a vitrine com o app e as páginas reais.
          Player estilo VTurb (script no fim da página). Vídeo em video/vsl.mp4, capa em img/vsl_capa.jpg. -->
@@ -234,14 +292,58 @@
   </div>
 </header>
 
-<!-- 2. IDENTIFICAÇÃO -->
+<!-- 2. POR DENTRO (páginas reais: _fonte/paginas_v2.py) -->
 <section>
   <div class="wrap">
+    <h2>Veja o material <span class="hl">por dentro</span></h2>
+    <p class="lead">Páginas reais. Arraste para o lado e toque para ampliar 👉</p>
+    <div class="carrossel">
+      <button class="seta esq" aria-label="Anterior">‹</button>
+      <div class="trilho pags" id="trilho">
+        <figure><img src="img/v2/questoes.webp" alt="Simulado: 30 questões por prova, com placa e tudo" width="760" height="1075" loading="lazy"><figcaption><b>Simulado</b>30 questões por prova, com placa e tudo</figcaption></figure>
+        <figure><img src="img/v2/comentado.webp" alt="Gabarito comentado: O porquê de cada resposta certa" width="760" height="1075" loading="lazy"><figcaption><b>Gabarito comentado</b>O porquê de cada resposta certa</figcaption></figure>
+        <figure><img src="img/v2/placas2.webp" alt="Guia das Placas: Cada placa com desenho e macete" width="760" height="1075" loading="lazy"><figcaption><b>Guia das Placas</b>Cada placa com desenho e macete</figcaption></figure>
+        <figure><img src="img/v2/pegadinhas1.webp" alt="50 Pegadinhas: Onde a galera erra e o jeito certo" width="760" height="1075" loading="lazy"><figcaption><b>50 Pegadinhas</b>Onde a galera erra e o jeito certo</figcaption></figure>
+        <figure><img src="img/v2/resumo1.webp" alt="Resumo Express: Velocidades, pontos e placas em tabelas" width="760" height="1075" loading="lazy"><figcaption><b>Resumo Express</b>Velocidades, pontos e placas em tabelas</figcaption></figure>
+        <figure><img src="img/v2/placas1.webp" alt="Guia das Placas: O trio da letra E, que confunde todo mundo" width="760" height="1075" loading="lazy"><figcaption><b>Guia das Placas</b>O trio da letra E, que confunde todo mundo</figcaption></figure>
+        <figure><img src="img/v2/comentado2.webp" alt="Gabarito comentado: Explicação curta, com o artigo da lei" width="760" height="1075" loading="lazy"><figcaption><b>Gabarito comentado</b>Explicação curta, com o artigo da lei</figcaption></figure>
+        <figure><img src="img/v2/resumo2.webp" alt="Resumo Express: Primeiros socorros: o que fazer e o que não" width="760" height="1075" loading="lazy"><figcaption><b>Resumo Express</b>Primeiros socorros: o que fazer e o que não</figcaption></figure>
+        <figure><img src="img/v2/pegadinhas2.webp" alt="50 Pegadinhas: PARE, dê a preferência e lombada lado a lado" width="760" height="1075" loading="lazy"><figcaption><b>50 Pegadinhas</b>PARE, dê a preferência e lombada lado a lado</figcaption></figure>
+        <figure><img src="img/v2/numeros.webp" alt="Resumo Express: Os números para revisar na véspera" width="760" height="1075" loading="lazy"><figcaption><b>Resumo Express</b>Os números para revisar na véspera</figcaption></figure>
+        <figure><img src="img/v2/plano.webp" alt="Plano de 7 Dias: O que fazer em cada dia até a prova" width="760" height="1075" loading="lazy"><figcaption><b>Plano de 7 Dias</b>O que fazer em cada dia até a prova</figcaption></figure>
+        <figure><img src="img/v2/psico.webp" alt="Manual do Psicotécnico: Como funciona o exame psicológico" width="760" height="1075" loading="lazy"><figcaption><b>Manual do Psicotécnico</b>Como funciona o exame psicológico</figcaption></figure>
+      </div>
+      <button class="seta dir" aria-label="Próxima">›</button>
+    </div>
+    <div class="pontos" id="pontos"></div>
+    <div class="soma"><div><b>30</b>simulados</div><div><b>900</b>questões</div><div><b>5</b>matérias</div><div><b>5</b>bônus no Completo</div></div>
+    <a class="btn" href="#oferta">QUERO ESSE MATERIAL<small>A partir de R$ 5,99 · acesso na hora</small></a>
+    <div class="zoom" id="zoom" role="dialog" aria-label="Página ampliada"><img alt=""><span>Toque para fechar</span></div>
+  </div>
+</section>
+
+<!-- 3. TESTE AGORA (questões reais do Simulado 01: _fonte/quiz.json) -->
+<section class="bg-branco">
+  <div class="wrap">
+    <div class="center"><span class="tag esc">Teste agora, sem pagar nada</span></div>
+    <h2 style="margin-top:12px">Você acerta <span class="hl">estas 5?</span></h2>
+    <p class="lead">Uma questão de cada matéria, tiradas do Simulado 01.</p>
+    <div class="mats" id="mats"><button type="button" data-m="0">Legislação · 360 questões</button><button type="button" data-m="1">Direção defensiva · 240 questões</button><button type="button" data-m="2">Primeiros socorros · 120 questões</button><button type="button" data-m="3">Meio ambiente · 90 questões</button><button type="button" data-m="4">Mecânica básica · 90 questões</button></div>
+    <div class="cartao quiz" id="quiz" aria-live="polite"></div>
+    <a class="btn" href="#oferta">QUERO TREINAR AS 900 QUESTÕES<small>A partir de R$ 5,99 · acesso na hora</small></a>
+  </div>
+</section>
+
+<!-- 4. IDENTIFICAÇÃO -->
+<section>
+  <div class="wrap">
+    <h2>Você já passou por isso?</h2>
     <div class="cartao dor">
-      <p>Muita gente passa por isso:</p>
-      <p>Estuda a apostila, assiste vídeo, lê o código… e chega na sala. São 30 questões na tela, uma atrás da outra, e as alternativas parecem todas certas.</p>
-      <p>"Proibido parar" ou "proibido estacionar"? Grave ou gravíssima? 20 ou 30 metros? <b>Dá branco.</b></p>
-      <p class="forte">Na maioria das vezes não falta estudo. Falta ter treinado no formato da prova.</p>
+      <p class="x">Estuda a apostila, assiste vídeo, e na tela as alternativas parecem todas certas</p>
+      <p class="x">Confunde "proibido parar" com "proibido estacionar"</p>
+      <p class="x">Não lembra se é grave ou gravíssima, 20 ou 30 metros</p>
+      <p class="x">Chega na sala e dá branco</p>
+      <p class="forte" style="margin:18px 0 0">Na maioria das vezes não falta estudo. Falta ter treinado no formato da prova.</p>
     </div>
   </div>
 </section>
@@ -264,11 +366,6 @@
       <div class="regra"><div class="n">E</div><div><b>Erra</b><span>confere no gabarito e vê exatamente onde errou.</span></div></div>
       <div class="regra"><div class="n">R</div><div><b>Revisa</b><span>estuda só o que errou e faz o próximo simulado.</span></div></div>
     </div>
-    <div class="numeros">
-      <div><b>30</b>simulados</div>
-      <div><b>900</b>questões</div>
-      <div><b>20</b>acertos para passar</div>
-    </div>
     <div class="cartao novo" style="margin-top:22px">
       <h3>🆕 O que mudou em 2026</h3>
       <p>Com a Resolução Contran 1.020/2025, o curso teórico na autoescola deixou de ser obrigatório. Mais gente estuda sozinha, e a prova continua cobrando o mesmo: <b>30 questões, aprovação com 20 acertos</b>.</p>
@@ -278,7 +375,50 @@
   </div>
 </section>
 
-<!-- 5. PARA QUEM É -->
+<!-- 6. PLACAS -->
+<section class="bg-branco">
+  <div class="wrap">
+    <h2>Quantas placas <span class="hl">você conhece?</span></h2>
+    <p class="lead">Pense na resposta e toque na placa para conferir.</p>
+    <div class="placas" id="placas"><button type="button" data-n="Parada obrigatória" aria-label="Placa 1: toque para ver o nome"><img src="img/placas/pare.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Proibido parar e estacionar" aria-label="Placa 2: toque para ver o nome"><img src="img/placas/proibido_parar_estacionar.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Saliência ou lombada" aria-label="Placa 3: toque para ver o nome"><img src="img/placas/lombada.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Dê a preferência" aria-label="Placa 4: toque para ver o nome"><img src="img/placas/de_preferencia.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Sentido proibido" aria-label="Placa 5: toque para ver o nome"><img src="img/placas/sentido_proibido.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Pista sinuosa à direita" aria-label="Placa 6: toque para ver o nome"><img src="img/placas/pista_sinuosa.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Proibido estacionar" aria-label="Placa 7: toque para ver o nome"><img src="img/placas/proibido_estacionar.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Mão dupla adiante" aria-label="Placa 8: toque para ver o nome"><img src="img/placas/mao_dupla.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Cruz de Santo André (linha de trem)" aria-label="Placa 9: toque para ver o nome"><img src="img/placas/passagem_nivel.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Proibido retornar à esquerda" aria-label="Placa 10: toque para ver o nome"><img src="img/placas/proibido_retornar_esq.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Estreitamento de pista ao centro" aria-label="Placa 11: toque para ver o nome"><img src="img/placas/estreitamento.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button><button type="button" data-n="Serviço auxiliar: hospital" aria-label="Placa 12: toque para ver o nome"><img src="img/placas/servico_hospital.svg" alt="" width="74" height="74" loading="lazy"><span>ver nome</span></button></div>
+    <p class="lead" style="margin:18px auto 0">O Guia das Placas do Completo separa as placas por forma e cor, com o macete de cada grupo.</p>
+    <a class="btn" href="#oferta">QUERO DOMINAR AS PLACAS<small>A partir de R$ 5,99 · acesso na hora</small></a>
+  </div>
+</section>
+
+<!-- 7. APP EM USO (vídeo real: _fonte/gravar_app.js) -->
+<section class="bg-azul">
+  <div class="wrap">
+    <h2>No app, é <span class="hl">assim</span> 👇</h2>
+    <p class="lead">Escolha o simulado, responda e veja na hora se acertou.</p>
+    <div class="fone"><video id="appv" src="video/app.mp4" poster="img/v2/app_poster.webp" muted loop playsinline preload="none" aria-label="Vídeo do app CNH de Primeira em uso"></video></div>
+    <a class="btn" href="#oferta">QUERO TREINAR NO CELULAR<small>A partir de R$ 5,99 · acesso na hora</small></a>
+    <p class="digital" style="color:#B9C7D8;margin-top:14px">O app vem nos dois planos. A explicação de cada questão, como no vídeo, é do Completo.</p>
+  </div>
+</section>
+
+<!-- 8. O QUE VOCÊ RECEBE -->
+<section>
+  <div class="wrap">
+    <h2>Tudo o que <span class="hl">você recebe</span></h2>
+    <div class="mock kit"><img src="img/mockups/completo_v2.webp" alt="Plano Completo: simulados, gabarito comentado, 5 bônus e app" width="1200" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
+    <div class="princ"><div class="foto"><img src="img/v2/questoes2.webp" alt="" width="760" height="1075" loading="lazy"><img src="img/v2/comentado2.webp" alt="" width="760" height="1075" loading="lazy"><img src="img/v2/questoes.webp" alt="Página de um simulado" width="760" height="1075" loading="lazy"></div>
+      <div class="tx"><span class="bonus-tag completo">NOS DOIS PLANOS</span><h3>30 Simulados da Teórica</h3><p>30 provas de 30 questões, com as 5 matérias e gabarito. No app, em modo treino ou modo prova com cronômetro, e em PDF para imprimir.</p></div></div>
+    <div class="princ"><div class="foto"><img src="img/v2/comentado2.webp" alt="" width="760" height="1075" loading="lazy"><img src="img/v2/questoes2.webp" alt="" width="760" height="1075" loading="lazy"><img src="img/v2/comentado.webp" alt="Página do gabarito comentado" width="760" height="1075" loading="lazy"></div>
+      <div class="tx"><span class="bonus-tag">SÓ NO COMPLETO</span><h3>Gabarito Comentado</h3><p>A explicação de cada uma das 900 questões: por que a certa é a certa. É o que faz você aprender, não decorar.</p></div></div>
+    <h2 style="margin:36px 0 18px">+ 5 bônus <span class="hl">no Completo</span></h2>
+    <div class="bon">
+      <div class="princ"><div class="foto"><img src="img/v2/placas2.webp" alt="Página do bônus Guia das Placas que Mais Caem" width="760" height="1075" loading="lazy"></div><div class="tx"><span class="bonus-tag">BÔNUS 1</span><h3>Guia das Placas que Mais Caem</h3><p>Por forma e cor, com o macete de cada grupo. 13 páginas.</p></div></div>
+      <div class="princ"><div class="foto"><img src="img/v2/pegadinhas1.webp" alt="Página do bônus As 50 Pegadinhas da Teórica" width="760" height="1075" loading="lazy"></div><div class="tx"><span class="bonus-tag">BÔNUS 2</span><h3>As 50 Pegadinhas da Teórica</h3><p>Onde se erra, o certo e o macete. 18 páginas.</p></div></div>
+      <div class="princ"><div class="foto"><img src="img/v2/resumo1.webp" alt="Página do bônus Resumo Express das 5 Matérias" width="760" height="1075" loading="lazy"></div><div class="tx"><span class="bonus-tag">BÔNUS 3</span><h3>Resumo Express das 5 Matérias</h3><p>Tabelas para revisar em 40 minutos. 16 páginas.</p></div></div>
+      <div class="princ"><div class="foto"><img src="img/v2/plano.webp" alt="Página do bônus Plano de Estudo de 7 Dias" width="760" height="1075" loading="lazy"></div><div class="tx"><span class="bonus-tag">BÔNUS 4</span><h3>Plano de Estudo de 7 Dias</h3><p>O que fazer em cada dia até a prova. 6 páginas.</p></div></div>
+      <div class="princ larga"><div class="foto"><img src="img/v2/psico.webp" alt="Página do bônus Manual do Psicotécnico" width="760" height="1075" loading="lazy"></div><div class="tx"><span class="bonus-tag">BÔNUS 5</span><h3>Manual do Psicotécnico</h3><p>Como funcionam os testes e como chegar tranquilo. 7 páginas.</p></div></div>
+    </div>
+    <a class="btn" href="#oferta">QUERO TUDO ISSO<small>A partir de R$ 5,99 · acesso na hora</small></a>
+  </div>
+</section>
+
+<!-- 9. PARA QUEM É -->
 <section class="bg-branco">
   <div class="wrap">
     <h2>É para você se…</h2>
@@ -292,83 +432,15 @@
   </div>
 </section>
 
-<!-- 6. O QUE VOCÊ RECEBE -->
-<section class="bg-azul">
-  <div class="wrap">
-    <h2>Tudo o que você recebe</h2>
-    <div class="mock"><img src="img/mockups/combo_completo.webp" alt="Os 7 materiais do Plano Completo e o app no celular" width="900" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
-    <div class="recebe">
-      <div class="item capa"><img src="img/capas/web/01_simulados.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <h3>📝 30 Simulados da Teórica</h3>
-        <ul>
-          <li>30 provas com 30 questões cada: 900 questões</li>
-          <li>As 5 matérias da prova: legislação, direção defensiva, primeiros socorros, meio ambiente e mecânica básica</li>
-          <li>Treine no app: modo treino (vê na hora se acertou) e modo prova (com cronômetro)</li>
-          <li>Também em PDF, para imprimir e fazer no papel</li>
-          <li>Gabarito para conferir a nota de cada simulado</li>
-        </ul></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/02_gabarito.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag completo">SÓ NO COMPLETO</span>
-        <h3>💡 Gabarito Comentado</h3>
-        <p>A explicação de cada uma das 900 questões: por que a certa é a certa. É o que faz você aprender, não decorar.</p></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/03_placas.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag">BÔNUS 1 · COMPLETO</span>
-        <h3>🛑 Guia das Placas que Mais Caem</h3>
-        <p>As placas separadas por forma e cor, com o macete de cada grupo. 13 páginas.</p></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/04_pegadinhas.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag">BÔNUS 2 · COMPLETO</span>
-        <h3>🎯 As 50 Pegadinhas da Teórica</h3>
-        <p>A armadilha, a resposta certa e o macete de cada uma. 18 páginas.</p></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/05_resumo.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag">BÔNUS 3 · COMPLETO</span>
-        <h3>⚡ Resumo Express das 5 Matérias</h3>
-        <p>Tudo o que cai, em tabelas e listas curtas, para revisar em 40 minutos. 16 páginas.</p></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/06_plano7dias.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag">BÔNUS 4 · COMPLETO</span>
-        <h3>📅 Plano de Estudo de 7 Dias</h3>
-        <p>O que fazer em cada dia até a prova, em 30 minutos por dia.</p></div>
-      </div>
-      <div class="item capa"><img src="img/capas/web/07_psicotecnico.webp" alt="" width="300" height="424" loading="lazy"><div>
-        <span class="bonus-tag">BÔNUS 5 · COMPLETO</span>
-        <h3>🧠 Manual do Psicotécnico</h3>
-        <p>Como funcionam os testes do exame psicológico e como chegar tranquilo.</p></div>
-      </div>
-    </div>
-    <a class="btn" href="#oferta">VER OS PLANOS<small>A partir de R$ 5,99 · acesso na hora</small></a>
-  </div>
-</section>
-
-<!-- 7. POR DENTRO -->
+<!-- 10. COMO RECEBE -->
 <section>
   <div class="wrap">
-    <h2>Veja por dentro</h2>
-    <p class="center" style="color:var(--cinza);margin:-8px auto 18px;max-width:560px;font-size:16px">Telas reais do app e páginas reais dos PDFs. Arraste para o lado 👉</p>
-    <!-- Fotos reais: páginas geradas por _fonte/fotos_paginas.py e telas do app por _fonte/prints_app.js -->
-    <div class="carrossel">
-      <button class="seta esq" aria-label="Anterior">‹</button>
-      <div class="trilho" id="trilho">
-        <figure class="app"><img src="img/dentro/app_1_inicio.jpg" alt="Tela inicial do app CNH de Primeira" loading="lazy"><figcaption><b>App</b>Seu progresso e o próximo simulado</figcaption></figure>
-        <figure class="app"><img src="img/dentro/app_2_questao.jpg" alt="Questão de simulado no app" loading="lazy"><figcaption><b>App</b>Uma questão por tela, como na prova</figcaption></figure>
-        <figure class="app"><img src="img/dentro/app_3_comentario.jpg" alt="Explicação da resposta no app" loading="lazy"><figcaption><b>App · Completo</b>Errou? A explicação aparece na hora</figcaption></figure>
-        <figure><img src="img/dentro/01_simulado_capa.jpg" alt="Capa do Simulado 01 em PDF" loading="lazy"><figcaption><b>Simulados em PDF</b>Para imprimir e fazer no papel</figcaption></figure>
-        <figure><img src="img/dentro/02_simulado_questoes.jpg" alt="Questões do simulado em PDF" loading="lazy"><figcaption><b>Simulados em PDF</b>30 questões por prova</figcaption></figure>
-        <figure><img src="img/dentro/03_gabarito_comentado.jpg" alt="Gabarito comentado" loading="lazy"><figcaption><b>Completo · Gabarito comentado</b>O porquê de cada resposta</figcaption></figure>
-        <figure><img src="img/dentro/04_placas.jpg" alt="Guia das Placas que Mais Caem" loading="lazy"><figcaption><b>Bônus · Placas</b>Por forma e cor, com macetes</figcaption></figure>
-        <figure><img src="img/dentro/05_pegadinhas.jpg" alt="As 50 Pegadinhas da Teórica" loading="lazy"><figcaption><b>Bônus · Pegadinhas</b>A armadilha e o jeito certo</figcaption></figure>
-        <figure><img src="img/dentro/06_resumo.jpg" alt="Resumo Express das 5 Matérias" loading="lazy"><figcaption><b>Bônus · Resumo Express</b>As 5 matérias em tabelas</figcaption></figure>
-        <figure><img src="img/dentro/07_plano7dias.jpg" alt="Plano de Estudo de 7 Dias" loading="lazy"><figcaption><b>Bônus · Plano de 7 dias</b>30 minutos por dia</figcaption></figure>
-        <figure><img src="img/dentro/08_psicotecnico.jpg" alt="Manual do Psicotécnico" loading="lazy"><figcaption><b>Bônus · Psicotécnico</b>Como são os testes</figcaption></figure>
-      </div>
-      <button class="seta dir" aria-label="Próxima">›</button>
+    <h2>Como você <span class="hl">recebe</span></h2>
+    <div class="passos">
+      <div class="regra"><div class="n">1</div><div><b>Faça o pagamento</b><span>Em ambiente seguro. Pede só nome, e-mail e celular.</span></div></div>
+      <div class="regra"><div class="n">2</div><div><b>Receba o acesso no e-mail</b><span>Logo após o pagamento ser aprovado.</span></div></div>
+      <div class="regra"><div class="n">3</div><div><b>Abra o app e comece</b><span>Entre com o e-mail da compra e faça o Simulado 01.</span></div></div>
     </div>
-    <div class="pontos" id="pontos"></div>
-    <div class="zoom" id="zoom" role="dialog" aria-label="Página ampliada"><img alt=""><span>Toque para fechar</span></div>
-    <!-- [PROVA: prints reais de alunos aprovados, com autorização, depois das primeiras vendas. Não inventar.] -->
   </div>
 </section>
 
@@ -386,7 +458,7 @@
       <!-- PLANO BÁSICO -->
       <div class="plano basico">
         <h3>Plano Básico</h3>
-        <div class="mock"><img src="img/mockups/basico.webp" alt="30 Simulados da Teórica e o app no celular" width="900" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
+        <div class="mock kit"><img src="img/mockups/basico_v2.webp" alt="Plano Básico: 30 simulados em PDF e no app" width="1200" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
         <ul>
           <li>30 simulados (900 questões) no app</li>
           <li>Os 30 simulados em PDF</li>
@@ -403,19 +475,20 @@
       <div class="plano top">
         <span class="rot">⭐ RECOMENDADO</span>
         <h3>Plano Completo</h3>
-        <div class="mock"><img src="img/mockups/combo_completo.webp" alt="Os 7 materiais do Plano Completo e o app no celular" width="900" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
+        <div class="mock kit"><img src="img/mockups/completo_v2.webp" alt="Plano Completo: simulados, gabarito comentado, 5 bônus e app" width="1200" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
+        <p class="dest">900 questões explicadas<br>+ 5 bônus</p>
         <ul>
-          <li>Tudo do Básico</li>
-          <li class="extra">Gabarito comentado das 900 questões (no app e no PDF)</li>
-          <li class="extra">Guia das Placas que Mais Caem</li>
-          <li class="extra">As 50 Pegadinhas da Teórica</li>
-          <li class="extra">Resumo Express das 5 Matérias</li>
-          <li class="extra">Plano de Estudo de 7 Dias</li>
-          <li class="extra">Manual do Psicotécnico</li>
+          <li>30 simulados (900 questões) no app e em PDF</li>
+          <li style="font-weight:700">Gabarito comentado das 900 questões (no app e no PDF)</li>
+          <li class="extra gift">Guia das Placas que Mais Caem</li>
+          <li class="extra gift">As 50 Pegadinhas da Teórica</li>
+          <li class="extra gift">Resumo Express das 5 Matérias</li>
+          <li class="extra gift">Plano de Estudo de 7 Dias</li>
+          <li class="extra gift">Manual do Psicotécnico</li>
         </ul>
         <div class="por"><small>R$</small>16,90</div>
-        <span class="dica">Gabarito comentado + 5 bônus</span>
-        <a class="btn" data-plano="completo" href="#">QUERO O COMPLETO<small>Pagamento único · acesso na hora</small></a>
+        <p class="digital">Pagamento único</p>
+        <a class="btn" data-plano="completo" href="#">QUERO O COMPLETO<small>Acesso na hora</small></a>
       </div>
     </div>
     <p class="digital" style="margin-top:16px">Produtos digitais (app + PDFs). O acesso chega no seu e-mail logo após o pagamento.</p>
@@ -460,17 +533,18 @@
 </section>
 
 <footer>
-  <p>Produto desenvolvido por DIGITAL MAKER LTDA · CNPJ 57.021.478/0001-15. Proibido copiar ou revender.</p>
+  <!-- PREENCHER: nome/razão social, CNPJ e e-mail de suporte do vendedor (exigido pelo Meta e pela LGPD) -->
   <p>CNH de Primeira · Suporte: <a href="mailto:digitalmaker23@gmail.com">digitalmaker23@gmail.com</a></p>
   <p><a href="#">Termos de uso</a> · <a href="#">Política de privacidade</a></p>
   <p>Material de estudo independente, baseado no Código de Trânsito Brasileiro e nas resoluções do Contran. Não somos órgão público nem temos vínculo com o Detran. O resultado na prova depende do seu estudo.</p>
+  <p>Produto desenvolvido por DIGITAL MAKER LTDA · CNPJ 57.021.478/0001-15. Proibido copiar ou revender.</p>
 </footer>
 
 <div class="up" id="upgrade" role="dialog" aria-modal="true" aria-labelledby="upTit">
   <div class="cx">
     <span class="tag">ESPERA! SÓ NESTA TELA</span>
     <h3 id="upTit">Leva o <span>Completo</span> por só R$ 3,91 a mais?</h3>
-    <div class="mock"><img src="img/mockups/combo_completo.webp" alt="Os 7 materiais do Plano Completo e o app no celular" width="900" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
+    <div class="mock kit"><img src="img/mockups/completo_v2.webp" alt="Plano Completo: simulados, gabarito comentado, 5 bônus e app" width="1200" height="900" loading="lazy"><span class="selo">Produto digital · no app e em PDF</span></div>
     <ul>
       <li>Gabarito comentado das 900 questões</li>
       <li>Guia das Placas que Mais Caem</li>
@@ -538,6 +612,25 @@
     document.addEventListener('visibilitychange', function () { if (!som) return; if (document.hidden) v.pause(); else if (!box.classList.contains('pausado')) tentar(); });
   }
 
+  // Teste agora: 5 questões reais
+  (function () {
+    var Q = [{"m":"Legislação","p":"Esta placa indica:","a":["Estacionamento regulamentado","Proibido parar e estacionar","Proibido estacionar","Ponto de embarque"],"c":2,"e":"R-6a: um 'E' cortado por uma faixa. Você pode PARAR rapidamente (embarque e desembarque), mas não pode ESTACIONAR. Se tivesse um 'X' sobre o E, seria proibido parar e estacionar (R-6c).","pl":"proibido_estacionar"},{"m":"Direção defensiva","p":"Ao ultrapassar um ciclista, o condutor deve guardar uma distância lateral mínima de:","a":["50 cm","1 metro","1,5 metro","3 metros"],"c":2,"e":"Art. 201 do CTB: 1,50 m de distância lateral da bicicleta, reduzindo a velocidade. Desrespeitar é infração média.","pl":""},{"m":"Primeiros socorros","p":"Ao chegar a um local de acidente, a PRIMEIRA providência deve ser:","a":["Retirar as vítimas dos veículos","Sinalizar o local para evitar novos acidentes","Dar água às vítimas","Remover os veículos da pista"],"c":1,"e":"Primeiro, proteja a si e o local: sinalize (pisca-alerta, triângulo, galhos). Depois chame socorro (SAMU 192 / Bombeiros 193). Só então avalie as vítimas.","pl":""},{"m":"Meio ambiente","p":"Usar a buzina de forma prolongada e sucessiva, ou entre 22h e 6h, é:","a":["Permitido em qualquer situação","Infração de trânsito","Permitido só em rodovias","Obrigatório em cruzamentos"],"c":1,"e":"A buzina só pode ser usada com toque breve, para advertência. Uso prolongado ou entre 22h e 6h é infração leve (art. 227).","pl":""},{"m":"Mecânica básica","p":"Se a luz de pressão do óleo acender no painel com o motor ligado, o condutor deve:","a":["Parar assim que possível e desligar o motor","Continuar até o destino","Acelerar para aumentar a pressão","Completar com água"],"c":0,"e":"Luz do óleo acesa = lubrificação falhando. Rodar assim pode fundir o motor. Pare em local seguro, desligue e verifique o nível.","pl":""}], sel = 0, resp = [], box = document.getElementById('quiz'), bt = document.querySelectorAll('#mats button');
+    function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+    function abas() { bt.forEach(function (b, i) { b.className = (i === sel ? 'on ' : '') + (resp[i] == null ? '' : resp[i] === Q[i].c ? 'ok' : 'er'); }); if (bt[sel]) { var m = bt[sel].parentNode; m.scrollTo({ left: bt[sel].offsetLeft - m.offsetLeft - 40, behavior: 'smooth' }); } }
+    function fim() { sel = -1; abas(); var n = Q.filter(function (q, i) { return resp[i] === q.c; }).length; box.innerHTML = ''; var d = el('div', 'fim'); d.appendChild(el('b', '', n + '/5'));
+      d.appendChild(el('p', '', n === 5 ? 'Mandou bem! Na prova são 30, e passa com 20. Vale treinar o formato inteiro.' : 'Na prova são 30, e passa com 20. Treinando, essas viram ponto certo.')); box.appendChild(d); }
+    function desenha() { var q = Q[sel], r = resp[sel]; abas(); box.innerHTML = '';
+      var t = el('div', 'topo'); t.appendChild(el('span', '', q.m)); t.appendChild(el('span', '', (sel + 1) + ' de 5')); box.appendChild(t);
+      if (q.pl) { var im = el('img', 'pl'); im.src = 'img/placas/' + q.pl + '.svg'; im.alt = 'Placa de trânsito da questão'; im.width = im.height = 112; box.appendChild(im); }
+      box.appendChild(el('div', 'q', q.p));
+      q.a.forEach(function (a, k) { var b = el('button', 'alt' + (r == null ? '' : k === q.c ? ' ok' : k === r ? ' er' : '')); b.type = 'button'; b.disabled = r != null; b.appendChild(el('i', '', 'ABCD'[k])); b.appendChild(el('span', '', a)); b.onclick = function () { resp[sel] = k; desenha(); }; box.appendChild(b); });
+      if (r != null) { var x = el('div', 'exp' + (r === q.c ? '' : ' er')); x.appendChild(el('b', '', r === q.c ? '✅ Acertou! ' : '❌ A certa é a ' + 'ABCD'[q.c] + '. ')); x.appendChild(document.createTextNode(q.e)); x.appendChild(el('small', '', 'No Completo, as 900 questões vêm explicadas assim.')); box.appendChild(x);
+        var falta = Q.findIndex(function (_, i) { return resp[i] == null; }), p = el('button', 'prox', falta < 0 ? 'Ver minha nota' : 'Próxima questão ›'); p.type = 'button'; p.onclick = function () { if (falta < 0) fim(); else { sel = falta; desenha(); } }; box.appendChild(p); } }
+    bt.forEach(function (b, i) { b.onclick = function () { sel = i; desenha(); }; }); desenha();
+  })();
+  document.querySelectorAll('#placas button').forEach(function (b) { b.onclick = function () { b.classList.add('on'); b.querySelector('span').textContent = b.dataset.n; }; });
+  (function () { var v = document.getElementById('appv'); new IntersectionObserver(function (e) { if (e[0].isIntersecting) v.play().catch(function () {}); else v.pause(); }, { threshold: .25 }).observe(v); })();
+
   // Carrossel "Veja por dentro": pontos, setas e ampliar
   var tr = document.getElementById('trilho'), figs = tr.querySelectorAll('figure'), pts = document.getElementById('pontos');
   figs.forEach(function () { pts.appendChild(document.createElement('i')); });
@@ -554,7 +647,7 @@
 
   // Barra fixa aparece depois do topo
   var barra = document.getElementById('barra'), topo = document.getElementById('topo');
-  new IntersectionObserver(function (e) { barra.classList.toggle('on', !e[0].isIntersecting); }).observe(topo);
+  var vis = {}; [topo, document.getElementById('oferta')].forEach(function (s, i) { new IntersectionObserver(function (e) { vis[i] = e[0].isIntersecting; barra.classList.toggle('on', !vis[0] && !vis[1]); }).observe(s); });
 </script>
 </body>
 </html>
