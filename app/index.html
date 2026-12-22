@@ -337,7 +337,7 @@ function telaInicio() {
 }
 
 function itemLoja(id) {
-  if (id === 'completo') return `<button class="item trava" data-item="completo"><div class="ic">⭐</div><div class="tx"><b>Plano Completo</b><span>Gabarito comentado + 5 bônus</span></div><span class="preco">R$ 9,90</span></button>`;
+  if (id === 'completo') return `<button class="item trava" data-item="completo"><div class="ic">⭐</div><div class="tx"><b>Plano Completo</b><span>Gabarito comentado + 5 bônus</span></div><span class="preco">R$ 12,90</span></button>`;
   if (id === 'pratica') return `<button class="item trava" data-go="pratica"><div class="ic">🎬</div><div class="tx"><b>Prova Prática Aprovada</b><span>6 vídeo-aulas + guia, regra nova de 2026</span></div><span class="preco">R$ 27,90</span></button>`;
   if (id === 'turbo') return `<button class="item trava" data-go="turbo"><div class="ic">🔁</div><div class="tx"><b>Simulado Ilimitado</b><span>Prova nova a cada clique + seus pontos fracos</span></div><span class="preco">R$ 47,90/ano</span></button>`;
   const e = EXTRAS.find(x => x.id === id);
@@ -380,7 +380,7 @@ function telaProva() {
     const ok = r === q.c;
     const cab = ok ? '✅ Acertou!' : `❌ Resposta certa: ${L(q.c)}`;
     exp = Q.coment ? `<div class="exp ${ok ? 'ok' : 'no'}"><b>${cab}</b><div style="margin-top:6px">${esc(q.e)}</div></div>`
-      : `<div class="exp ${ok ? 'ok' : 'no'}"><b>${cab}</b></div><div class="teaser"><b>🔒 Por que essa é a certa?</b><div class="blur">A resposta certa é essa porque o Código de Trânsito diz que, nessa situação, o condutor deve…</div><button class="btn" data-item="completo">Liberar as explicações · R$ 9,90</button></div>`;
+      : `<div class="exp ${ok ? 'ok' : 'no'}"><b>${cab}</b></div><div class="teaser"><b>🔒 Por que essa é a certa?</b><div class="blur">A resposta certa é essa porque o Código de Trânsito diz que, nessa situação, o condutor deve…</div><button class="btn" data-item="completo">Liberar as explicações · R$ 12,90</button></div>`;
   }
   const ult = Q.i === Q.qs.length - 1;
   let botoes;
@@ -430,7 +430,7 @@ function telaResultado() {
       ${r !== null ? `<div style="color:var(--verm);font-size:14px">Você marcou ${L(r)}: ${esc(q.a[r])}</div>` : `<div style="color:var(--verm);font-size:14px">Em branco</div>`}
       <div style="color:var(--verde);font-size:14px;font-weight:600;margin-top:4px">Certa ${L(q.c)}: ${esc(q.a[q.c])}</div>
       ${Q.coment ? `<div class="exp ok" style="margin:10px 0 0">${esc(q.e)}</div>` : ''}</div>`).join('')}
-      ${Q.coment ? '' : `<div class="teaser"><b>🔒 Entenda cada erro</b><br>No Plano Completo, cada questão tem a explicação do porquê, como num professor do lado.<div style="margin-top:10px"><button class="btn" data-item="completo">Liberar por R$ 9,90</button></div></div>`}` : ''}
+      ${Q.coment ? '' : `<div class="teaser"><b>🔒 Entenda cada erro</b><br>No Plano Completo, cada questão tem a explicação do porquê, como num professor do lado.<div style="margin-top:10px"><button class="btn" data-item="completo">Liberar por R$ 12,90</button></div></div>`}` : ''}
     ${Q.tipo === 'sim' ? `<button class="btn azul" data-sim="${Math.min(Q.n + 1, SIMS.length)}" style="margin-bottom:10px">${Q.n < SIMS.length ? 'Próximo simulado' : 'Ver simulados'}</button><button class="btn claro" data-go="simulados">Voltar aos simulados</button>`
       : `<button class="btn azul" data-go="turbo">Voltar ao Ilimitado</button>`}
   </div>${rodape}`;
@@ -471,7 +471,7 @@ function telaItem() {
     <div class="wrap"><div class="oferta"><h3>Tudo do Básico, mais:</h3><ul>
       <li><b>Gabarito comentado</b>: a explicação de cada uma das 900 questões, aqui no app e no PDF</li>
       ${BONUS.map(b => `<li>${b.ic} ${b.t}</li>`).join('')}</ul>
-      <div style="margin-bottom:12px"><span class="de">R$ 16,90</span><b class="pp" style="font-size:26px">R$ 9,90</b> <span style="font-size:13px;opacity:.8">só a diferença, para quem já é aluno</span></div>
+      <div style="margin-bottom:12px"><span class="de">R$ 19,90</span><b class="pp" style="font-size:26px">R$ 12,90</b> <span style="font-size:13px;opacity:.8">só a diferença, para quem já é aluno</span></div>
       <button class="btn" data-buy="completo">Quero o Completo</button></div></div>${rodape}`;
   }
   const e = EXTRAS.find(x => x.id === id);

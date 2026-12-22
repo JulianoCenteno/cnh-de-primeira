@@ -7,7 +7,7 @@ window.APP_CONFIG = {
   suporte: 'mailto:digitalmaker23@gmail.com',              // ex.: https://wa.me/5511999999999 ou mailto:suporte@...
   // Links de checkout (Digital Hub) usados nos botões da vitrine. Vazio = botão mostra "em breve" (ou libera, no modo de teste).
   checkout: {
-    completo: 'https://appdigitalhub.com.br/c/BEEF9CD6',           // upgrade Básico -> Completo (R$ 9,90)
+    completo: 'https://appdigitalhub.com.br/c/BEEF9CD6',           // upgrade Básico -> Completo (R$ 12,90)
     vespera: 'https://appdigitalhub.com.br/c/952CF7F3',
     flashcards: 'https://appdigitalhub.com.br/c/A2324505',
     audio: 'https://appdigitalhub.com.br/c/50199DD9',
